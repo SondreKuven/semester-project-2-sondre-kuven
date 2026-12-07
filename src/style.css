@@ -1,0 +1,11 @@
+:root {
+  --color-primary: #2563eb;
+  --color-background: #f9fafb;
+  --color-text: #111827;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, Helvetica, sans-serif;
+}

@@ -7,7 +7,7 @@ export async function renderHomePage() {
     <header class=border-bottom bg-white>
         <nav class="container d-flex justify-content-between align-items-center py-3">
             <a href="/" class="navbar-brand fw-bold">
-                CampusBid
+                <img src="/campusbid-logo.svg" alt="CampusBid" class="site-logo" />
             </a>
         </nav>
     </header>
@@ -66,14 +66,14 @@ function createListingCard(listing) {
   const image = document.createElement("img");
   const imageData = listing.media?.[0];
 
-  image.src = imageData?.url || "./public/placeholder.svg";
+  image.src = imageData?.url || "/placeholder.svg";
   image.alt = imageData?.alt || listing.title || "Auction Lising";
   image.className = "card-img-top lising-image";
   image.loading = "lazy";
 
   image.onerror = () => {
     image.onerror = null;
-    image.src = "./public/placeholder.svg";
+    image.src = "/placeholder.svg";
   };
 
   const body = document.createElement("div");
@@ -102,7 +102,13 @@ function createListingCard(listing) {
     currentBid.textContent = "No bids yet";
   }
 
-  body.append(title, deadline, currentBid);
+  const viewButton = document.createElement("a");
+
+  viewButton.href = `?listing=${encodeURIComponent(listing.id)}`;
+  viewButton.className = "btn btn-primary";
+  viewButton.textContent = "View listing";
+
+  body.append(title, deadline, currentBid, viewButton);
   card.append(image, body);
   column.append(card);
 

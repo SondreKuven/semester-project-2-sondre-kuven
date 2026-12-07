@@ -2,6 +2,19 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./style.css";
 
+import { getListings } from "./api/getListings";
+
+async function init() {
+  try {
+    const listings = await getListings();
+
+    console.log("Auction listings:", listings);
+  } catch (error) {
+    console.error("something went wrong", error);
+  }
+}
+
+init();
 
 const app = document.querySelector("#app");
 

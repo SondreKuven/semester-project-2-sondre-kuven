@@ -4,59 +4,54 @@ import { renderHeader } from "../components/header.js";
 export async function renderListingPage(id) {
   const app = document.querySelector("#app");
 
-  app.innerHTML = `
-        ${renderHeader()}
-        
-        <main class="container py-5">
-            <a href="./" class="d-inline-block mb-4">
-                &larr; Back to auctions
-            </a>
-            
-            <p id="listing-status" role="status">
-                Loading listing...
-            </p>
-            
-            <div id="listing-details" hidden>
-                <div class="row g-4">
-                
-                    <section class="col-lg-7" aria-label="Listing images">
-                        <img id="listing-image" class="listing-detail-image rounded" alt="" />
-                        <div id="image-thumbnails" class="d-flex flex-wrap gap-2 mt-3"></div>
-                    </section>
-                    
-                    <section class="col-lg-5">
-                        <div class="card">
-                            <div class="card-body p-4">
-                                <p id="auction-status"></p>
-                                <h1 id="listing-title" class="h3"></h1>
-                                <p id="listing-seller" class="text-secondary"></p>
-                                
-                                <hr />
-                                
-                                <h2 class="h6">Current highest bid</h2>
-                                <p id="highest-bid" class="fs-3 fw-bold"></p>
-                                <p id="listing-deadline"></p>
-                                
-                                <hr />
-                                
-                                <p id="bid-message" class="text-secondary"></p>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-                
-                <section class="mt-5">
-                    <h2 class="h4">Description</h2>
-                    <p id="listing-description"></p>
-                </section>
-                
-                <section class="mt-5">
-                    <h2 class="h4">Bid history</h2>
-                    <ul id="bid-history" class="list-group"></ul>
-                </section>
+  app.innerHTML = /* HTML */ `
+    ${renderHeader()}
+
+    <main class="container py-5">
+      <a href="./" class="d-inline-block mb-4">&larr; Back to auctions</a>
+
+      <p id="listing-status" role="status">Loading listing...</p>
+
+      <div id="listing-details" hidden>
+        <div class="row g-4">
+          <section class="col-lg-7" aria-label="Listing images">
+            <img id="listing-image" class="listing-detail-image rounded" alt="" />
+            <div id="image-thumbnails" class="d-flex flex-wrap gap-2 mt-3"></div>
+          </section>
+
+          <section class="col-lg-5">
+            <div class="card">
+              <div class="card-body p-4">
+                <p id="auction-status"></p>
+                <h1 id="listing-title" class="h3"></h1>
+                <p id="listing-seller" class="text-secondary"></p>
+
+                <hr />
+
+                <h2 class="h6">Current highest bid</h2>
+                <p id="highest-bid" class="fs-3 fw-bold"></p>
+                <p id="listing-deadline"></p>
+
+                <hr />
+
+                <p id="bid-message" class="text-secondary"></p>
+              </div>
             </div>
-        </main>
-    `;
+          </section>
+        </div>
+
+        <section class="mt-5">
+          <h2 class="h4">Description</h2>
+          <p id="listing-description"></p>
+        </section>
+
+        <section class="mt-5">
+          <h2 class="h4">Bid history</h2>
+          <ul id="bid-history" class="list-group"></ul>
+        </section>
+      </div>
+    </main>
+  `;
 
   const status = document.querySelector("#listing-status");
 

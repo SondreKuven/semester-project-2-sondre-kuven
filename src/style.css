@@ -43,8 +43,12 @@ body {
   object-fit: cover;
 }
 
+.listing-form {
+  max-width: 800px;
+}
+
 @media (max-width: 768px) {
-  .listing-detail-image{
+  .listing-detail-image {
     height: 260px;
   }
 }

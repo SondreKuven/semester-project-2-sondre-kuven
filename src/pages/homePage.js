@@ -4,28 +4,24 @@ import { renderHeader } from "../components/header.js";
 export async function renderHomePage() {
   const app = document.querySelector("#app");
 
-  app.innerHTML = `
+  app.innerHTML = /* HTML */ `
     ${renderHeader()}
-            
+
     <main>
-        <section class="container py-5">
-            <h1>Find something worth bidding on.</h1>
-                <p class="text-secondary"
-                    Discover unique items from other students.
-                </p>
-        </section>
+      <section class="container py-5">
+        <h1>Find something worth bidding on.</h1>
+        <p class="text-secondary">Discover unique items from other students.</p>
+      </section>
 
-        <section class="container pb-5" aria-labelledby="listing-heading">
-            <h2 id="listing-heading"> Explore auctions</h2>
+      <section class="container pb-5" aria-labelledby="listing-heading">
+        <h2 id="listing-heading">Explore auctions</h2>
 
-            <p id="listing-status" role="status">
-                Loading listings...
-            </p>
+        <p id="listing-status" role="status">Loading listings...</p>
 
-            <div id="listing-grid" class="row g-4"></div>
-        </section>
+        <div id="listing-grid" class="row g-4"></div>
+      </section>
     </main>
-    `;
+  `;
 
   const listingGrid = document.querySelector("#listing-grid");
   const status = document.querySelector("#listing-status");

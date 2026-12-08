@@ -1,16 +1,11 @@
 import { getListings } from "../api/getListings.js";
+import { renderHeader } from "../components/header.js";
 
 export async function renderHomePage() {
   const app = document.querySelector("#app");
 
   app.innerHTML = `
-    <header class=border-bottom bg-white>
-        <nav class="container d-flex justify-content-between align-items-center py-3">
-            <a href="/" class="navbar-brand fw-bold">
-                <img src="/campusbid-logo.svg" alt="CampusBid" class="site-logo" />
-            </a>
-        </nav>
-    </header>
+    ${renderHeader()}
             
     <main>
         <section class="container py-5">

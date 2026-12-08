@@ -4,12 +4,25 @@ import "./style.css";
 
 import { renderHomePage } from "./pages/homePage.js";
 import { renderListingPage } from "./pages/listingPage.js";
+import { renderAuthPage } from "./pages/authPage.js";
 
 const params = new URLSearchParams(window.location.search);
+const page = params.get("page");
 const listingId = params.get("listing");
 
-if (listingId) {
+document.addEventListener("click", (event) => {
+  if (event.target.closest("#logout-btn")) {
+    sessionStorage.removeItem("campusbid_user");
+    window.location.href = "/";
+  }
+});
+
+if (page === "login" || page === "register") {
+  renderAuthPage(page);
+} else if (listingId) {
   renderListingPage(listingId);
 } else {
   renderHomePage();
 }
+
+

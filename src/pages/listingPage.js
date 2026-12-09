@@ -133,9 +133,21 @@ export async function renderListingPage(id) {
       });
     }
 
-    document.querySelector("#bid-message").textContent = isActive
-      ? "Bidding will be available after login is implemented."
-      : "This auction has ended.";
+    const user = JSON.parse(sessionStorage.getItem("campusbid_user") || "null");
+
+    const bidMessage = document.querySelector("#bid-message");
+
+    if (user?.name === listing.seller?.name) {
+      const editLink = document.createElement("a");
+
+      editLink.href = `/?page=edit&listing=${encodeURIComponent(id)}`;
+      editLink.className = "btn btn-primary";
+      editLink.textContent = "Edit listing";
+
+      bidMessage.replaceChildren(editLink);
+    } else {
+      bidMessage.textContent = isActive ? "Bidding will be available soon." : "This auction has ended.";
+    }
 
     document.querySelector("#listing-details").hidden = false;
     status.remove();

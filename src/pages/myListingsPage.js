@@ -1,0 +1,58 @@
+import { getMyListings } from "../api/getMyListings.js";
+import { renderHeader } from "../components/header.js";
+
+export async function renderMyListingsPage() {
+  const app = document.querySelector("#app");
+
+  app.innerHTML = /* HTML */ `
+    ${renderHeader()}
+
+    <main class="container py-5">
+      <h1>My listings</h1>
+      <p>Manage the auctions you've created</p>
+
+      <p id="listings-status" role="status">Loading listings...</p>
+
+      <div id="my-listings" class="row g3"></div>
+    </main>
+  `;
+
+  const container = document.querySelector("#my-listings");
+  const status = document.querySelector("#listings-status");
+
+  try {
+    const listings = await getMyListings();
+
+    if (listings.length === 0) {
+      status.textContent = "You haven't created any listings yet.";
+      return;
+    }
+
+    status.textContent = "";
+
+    listings.forEach((listing) => {
+      const column = document.createElement("div");
+      column.className = "col-12 col-md-6 col-lg-4";
+
+      const card = document.createElement("div");
+      card.className = "card p-3 h-100";
+
+      const title = document.createElement("h2");
+      title.className = "h5";
+      title.textContent = listing.title;
+
+      const link = document.createElement("a");
+      link.href = `/?listing=${encodeURIComponent(listing.id)}`;
+      link.className = "btn btn-primary";
+      link.textContent = "View listing";
+
+      card.append(title, link);
+      column.append(card);
+      container.append(column);
+    });
+  } catch (error) {
+    console.error(error);
+    status.setAttribute("role", "alert");
+    status.textContent = "Could not load your listings.";
+  }
+}

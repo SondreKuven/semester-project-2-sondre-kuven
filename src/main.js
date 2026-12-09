@@ -6,6 +6,7 @@ import { renderHomePage } from "./pages/homePage.js";
 import { renderListingPage } from "./pages/listingPage.js";
 import { renderAuthPage } from "./pages/authPage.js";
 import { renderCreateListingPage } from "./pages/createListingPage.js";
+import { renderMyListingsPage } from "./pages/myListingsPage.js";
 
 const params = new URLSearchParams(window.location.search);
 const page = params.get("page");
@@ -22,6 +23,10 @@ if (page === "login" || page === "register") {
   renderAuthPage(page);
 } else if (page === "create") {
   renderCreateListingPage();
+} else if (page === "edit" && listingId) {
+  renderCreateListingPage(listingId);
+} else if (page === "my-listings") {
+  renderMyListingsPage();
 } else if (listingId) {
   renderListingPage(listingId);
 } else {

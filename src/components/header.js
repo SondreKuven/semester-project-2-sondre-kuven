@@ -16,6 +16,7 @@ export function renderHeader() {
           ${loggedIn
             ? /* HTML */ `
                 <a href="/?page=create" class="btn btn-primary">Create Listing</a>
+                <a href="/?page=my-listings" class="btn btn-outline-primary">My listings</a>
                 <button id="logout-btn" class="btn btn-outline-secondary">Log out</button>
               `
             : /* HTML */ `

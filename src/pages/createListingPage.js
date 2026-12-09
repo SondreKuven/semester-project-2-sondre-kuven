@@ -1,8 +1,13 @@
 import { createListing } from "../api/createListing.js";
 import { renderHeader } from "../components/header.js";
+import { getListing } from "../api/getListing.js";
+import { updateListing } from "../api/updateListing.js";
+import { getUser } from "../api/authHeaders.js";
 
-export function renderCreateListingPage() {
-  const user = JSON.parse(sessionStorage.getItem("campusbid_user") || null);
+export async function renderCreateListingPage(id = null) {
+  const isEditing = Boolean(id);
+
+  const user = getUser();
 
   if (!user?.accessToken) {
     window.location.href = "/?page=login";
@@ -15,8 +20,8 @@ export function renderCreateListingPage() {
     ${renderHeader()}
 
     <main class="container py-5">
-      <h1>Create a listing</h1>
-      <p class="text-secondary">Add the details of the item you want to auction.</p>
+      <h1>${isEditing ? "Edit listing" : "Create a listing"}</h1>
+      <p class="text-secondary">${isEditing ? "Update the details of your auciton listing." : "Add the details of the item you want to auction."}</p>
       <form id="create-listing-form" class="card p-4 mx-auto listing-form">
         <div class="mb-3">
           <label for="title" class="form-label">Title</label>
@@ -39,7 +44,7 @@ export function renderCreateListingPage() {
         </div>
 
         <div id="image-fields" class="d-grid gap-3 mb-3">
-          <fieldset class="iamge-row border rounded p-3">
+          <fieldset class="image-row border rounded p-3">
             <legend class="fs-6">Image 1</legend>
 
             <label class="form-label">
@@ -53,13 +58,13 @@ export function renderCreateListingPage() {
             </label>
           </fieldset>
         </div>
-        <button type="button" id="add-image" class="btn btn-ouline-secondary mb-4">+ Add another image</button>
+        <button type="button" id="add-image" class="btn btn-outline-secondary mb-4">+ Add another image</button>
 
         <p id="form-message" role="status" aria-live="polite"></p>
 
-        <div class="d-flex justyfi-content-end gap-2">
-          <a href="/" class="btn btn-outline secondary">Cancel</a>
-          <button type="submit" class="btn btn-primary">Create listing</button>
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/" class="btn btn-outline-secondary">Cancel</a>
+          <button type="submit" class="btn btn-primary">${isEditing ? "Save changes" : "Create listing"}</button>
         </div>
       </form>
     </main>
@@ -76,48 +81,103 @@ export function renderCreateListingPage() {
       input.value = "";
     });
 
-    newRow.querySelector("legend").textContent = `Image ${imageFields.children.lenght + 1}`;
+    newRow.querySelector("legend").textContent = `Image ${imageFields.children.length + 1}`;
 
     imageFields.append(newRow);
   });
+
+  if (isEditing) {
+    form.classList.add("d-none");
+
+    try {
+      const listing = await getListing(id);
+
+      if (listing.seller?.name !== user.name) {
+        throw new Error("You can only edit your own listings.");
+      }
+
+      form.querySelector("#title").value = listing.title || "";
+      form.querySelector("#description").value = listing.description || "";
+      form.querySelector("#category").value = listing.tags?.join(", ") || "";
+
+      const template = imageFields.firstElementChild.cloneNode(true);
+
+      imageFields.replaceChildren();
+
+      const images = listing.media?.length ? listing.media : [{ url: "", alt: "" }];
+
+      images.forEach((image, index) => {
+        const row = template.cloneNode(true);
+
+        row.querySelector("legend").textContent = `Image ${index + 1}`;
+        row.querySelector(".image-url").value = image.url || "";
+        row.querySelector(".image-alt").value = image.alt || "";
+
+        imageFields.append(row);
+      });
+
+      const deadlineGroup = form.querySelector("#deadline").closest(".mb-3");
+      const deadlineText = document.createElement("p");
+
+      deadlineText.textContent = `Auction deadline: ${new Date(listing.endsAt).toLocaleString("en-GB")} (cannot be changed).`;
+
+      deadlineGroup.replaceChildren(deadlineText);
+
+      form.classList.remove("d-none");
+    } catch (error) {
+      console.error(error);
+      app.querySelector("main").textContent = error.message;
+      return;
+    }
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const formData = new FormData(form);
-    const deadline = new Date(formData.get("deadline"));
     const submitButton = form.querySelector('[type="submit"]');
 
-    message.textContent = "";
-    message.setAttribute("role", "status");
-
-    if (Number.isNaN(deadline.getTime()) || deadline <= new Date()) {
-      message.textContent = "Choose a deadline in the future.";
-      return;
-    }
+    const category = formData.get("category").trim();
 
     const media = [...document.querySelectorAll(".image-row")].map((row) => ({
       url: row.querySelector(".image-url").value.trim(),
       alt: row.querySelector(".image-alt").value.trim(),
     }));
 
-    const category = formData.get("category").trim();
-
     const listingData = {
       title: formData.get("title").trim(),
       description: formData.get("description").trim(),
-      endsAt: deadline.toISOString(),
-      tags: category ? [category] : [],
+      tags: category
+        ? category
+            .split(",")
+            .map((tag) => tag.trim())
+            .filter(Boolean)
+        : [],
       media,
     };
 
+    message.textContent = "";
+    message.setAttribute("role", "status");
+
+    if (!isEditing) {
+      const deadline = new Date(formData.get("deadline"));
+
+      if (Number.isNaN(deadline.getTime()) || deadline <= new Date()) {
+        message.textContent = "Choose a deadline in the future.";
+        return;
+      }
+
+      listingData.endsAt = deadline.toISOString();
+    }
+
     submitButton.disabled = true;
-    message.textContent = "Create listing...";
 
     try {
-      const newListing = await createListing(listingData);
+      const savedListing = isEditing ? await updateListing(id, listingData) : await createListing(listingData);
 
-      window.location.href = `/?listing=${encodeURIComponent(newListing.id)}`;
+      const listingId = isEditing ? id : savedListing.id;
+
+      window.location.href = `/?listing=${encodeURIComponent(listingId)}`;
     } catch (error) {
       console.error(error);
       message.setAttribute("role", "alert");

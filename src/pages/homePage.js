@@ -19,32 +19,58 @@ export async function renderHomePage() {
         <p id="listing-status" role="status">Loading listings...</p>
 
         <div id="listing-grid" class="row g-4"></div>
+
+        <div class="text-center my-4">
+          <button id="load-more-btn" type="button" class="btn btn-primary d-none">Load more</button>
+        </div>
       </section>
     </main>
   `;
 
   const listingGrid = document.querySelector("#listing-grid");
   const status = document.querySelector("#listing-status");
+  const loadMoreButton = document.querySelector("#load-more-btn");
 
-  try {
-    const listings = await getListings();
+  let currentPage = 1;
+  let totalListings = 0;
 
-    if (listings.length === 0) {
-      status.textContent = "No active listing found.";
-      return;
+  async function loadMoreListings() {
+    loadMoreButton.disabled = true;
+    loadMoreButton.textContent = "Loading...";
+
+    try {
+      const { listings, isLastPage } = await getListings(currentPage);
+
+      listings.forEach((listing) => {
+        const card = createListingCard(listing);
+        listingGrid.append(card);
+      });
+
+      totalListings += listings.length;
+      currentPage++;
+
+      if (totalListings === 0) {
+        status.textContent = isLastPage ? "No active listings found." : "No active listings on this page. Try Load more.";
+      } else {
+        status.textContent = "";
+      }
+
+      loadMoreButton.classList.toggle("d-none", isLastPage);
+    } catch (error) {
+      console.error(error);
+      status.setAttribute("role", "alert");
+      status.textContent = "Could not load listings. Please try again.";
+
+      loadMoreButton.classList.remove("d-none");
+    } finally {
+      loadMoreButton.disabled = false;
+      loadMoreButton.textContent = "Load more";
     }
-
-    status.textContent = "";
-
-    listings.forEach((listing) => {
-      const card = createListingCard(listing);
-      listingGrid.append(card);
-    });
-  } catch (error) {
-    console.error(error);
-    status.setAttribute("role", "alert");
-    status.textContent = "Could not load listings. Please try again.";
   }
+
+  loadMoreButton.addEventListener("click", loadMoreListings);
+
+  loadMoreListings();
 }
 
 function createListingCard(listing) {

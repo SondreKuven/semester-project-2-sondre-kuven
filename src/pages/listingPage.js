@@ -1,5 +1,6 @@
 import { getListing } from "../api/getListing.js";
 import { renderHeader } from "../components/header.js";
+import { deleteListing } from "../api/deleteListing.js";
 
 export async function renderListingPage(id) {
   const app = document.querySelector("#app");
@@ -144,7 +145,29 @@ export async function renderListingPage(id) {
       editLink.className = "btn btn-primary";
       editLink.textContent = "Edit listing";
 
-      bidMessage.replaceChildren(editLink);
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "btn btn-outline-danger ms-2";
+      deleteButton.textContent = "Delete listing";
+
+      deleteButton.addEventListener("click", async () => {
+        const confirmed = window.confirm("Are you sure you want to delete this listing?");
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+
+        try {
+          await deleteListing(id);
+          window.location.href = "/?page=my-listings";
+        } catch (error) {
+          console.error(error);
+          alert(error.message);
+          deleteButton.disabled = false;
+        }
+      });
+
+      bidMessage.replaceChildren(editLink, deleteButton);
     } else {
       bidMessage.textContent = isActive ? "Bidding will be available soon." : "This auction has ended.";
     }

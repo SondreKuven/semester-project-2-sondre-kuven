@@ -1,6 +1,7 @@
 import { getListing } from "../api/getListing.js";
 import { renderHeader } from "../components/header.js";
 import { deleteListing } from "../api/deleteListing.js";
+import { placeBid } from "../api/placeBid.js";
 
 export async function renderListingPage(id) {
   const app = document.querySelector("#app");
@@ -35,7 +36,7 @@ export async function renderListingPage(id) {
 
                 <hr />
 
-                <p id="bid-message" class="text-secondary"></p>
+                <div id="bid-actions"></div>
               </div>
             </div>
           </section>
@@ -136,7 +137,7 @@ export async function renderListingPage(id) {
 
     const user = JSON.parse(sessionStorage.getItem("campusbid_user") || "null");
 
-    const bidMessage = document.querySelector("#bid-message");
+    const bidActions = document.querySelector("#bid-actions");
 
     if (user?.name === listing.seller?.name) {
       const editLink = document.createElement("a");
@@ -167,9 +168,62 @@ export async function renderListingPage(id) {
         }
       });
 
-      bidMessage.replaceChildren(editLink, deleteButton);
+      bidActions.replaceChildren(editLink, deleteButton);
+    } else if (!isActive) {
+      bidActions.textContent = "This auction has ended.";
+    } else if (!user?.accessToken) {
+      const loginLink = document.createElement("a");
+
+      loginLink.href = "/?page=login";
+      loginLink.textContent = "Log in to place a bid";
+      loginLink.className = "btn btn-primary";
+
+      bidActions.append(loginLink);
     } else {
-      bidMessage.textContent = isActive ? "Bidding will be available soon." : "This auction has ended.";
+      const highestAmount = bids.length ? Math.max(...bids.map((bid) => bid.amount)) : 0;
+
+      const minimumBid = highestAmount + 1;
+
+      bidActions.innerHTML = /* HTML */ `
+        <form id="bid-form">
+          <label for="bid-amount" class="form-label">Your bid</label>
+
+          <input type="number" id="bid-amount" class="form-control mb-3" min="${minimumBid}" step="1" required />
+
+          <button type="submit" class="btn btn-primary">Place bid</button>
+
+          <p id="bid-feedback" role="status" aria-live="polite" class="mt-3"></p>
+        </form>
+      `;
+
+      const bidForm = document.querySelector("#bid-form");
+      const bidInput = document.querySelector("#bid-amount");
+      const feedback = document.querySelector("#bid-feedback");
+      const submitButton = bidForm.querySelector("button");
+
+      bidForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const amount = Number(bidInput.value);
+
+        if (!Number.isInteger(amount) || amount < minimumBid) {
+          feedback.textContent = `Your bid must be at least ${minimumBid} credits.`;
+          return;
+        }
+
+        submitButton.disabled = true;
+        feedback.textContent = "Placing your bid...";
+
+        try {
+          await placeBid(id, amount);
+          window.location.reload();
+        } catch (error) {
+          console.error(error);
+          feedback.setAttribute("role", "alert");
+          feedback.textContent = error.message;
+          submitButton.disabled = false;
+        }
+      });
     }
 
     document.querySelector("#listing-details").hidden = false;

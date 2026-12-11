@@ -1,5 +1,3 @@
-import { getListing } from "../api/getListing.js";
-
 export function renderHeader() {
   const loggedIn = Boolean(sessionStorage.getItem("campusbid_user"));
 
@@ -17,6 +15,7 @@ export function renderHeader() {
             ? /* HTML */ `
                 <a href="/?page=create" class="btn btn-primary">Create Listing</a>
                 <a href="/?page=my-listings" class="btn btn-outline-primary">My listings</a>
+                <a href="/?page=profile">Profile</a>
                 <button id="logout-btn" class="btn btn-outline-secondary">Log out</button>
               `
             : /* HTML */ `

@@ -2,6 +2,7 @@ import { getListing } from "../api/getListing.js";
 import { renderHeader } from "../components/header.js";
 import { deleteListing } from "../api/deleteListing.js";
 import { placeBid } from "../api/placeBid.js";
+import { getUser } from "../api/authHeaders.js";
 
 export async function renderListingPage(id) {
   const app = document.querySelector("#app");
@@ -135,7 +136,7 @@ export async function renderListingPage(id) {
       });
     }
 
-    const user = JSON.parse(sessionStorage.getItem("campusbid_user") || "null");
+    const user = getUser();
 
     const bidActions = document.querySelector("#bid-actions");
 

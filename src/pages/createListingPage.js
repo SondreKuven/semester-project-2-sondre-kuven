@@ -7,6 +7,8 @@ import { getUser } from "../api/authHeaders.js";
 export async function renderCreateListingPage(id = null) {
   const isEditing = Boolean(id);
 
+  const cancelUrl = isEditing ? `${import.meta.env.BASE_URL}?listing=${encodeURIComponent(id)}` : import.meta.env.BASE_URL;
+
   const user = getUser();
 
   if (!user?.accessToken) {
@@ -63,7 +65,7 @@ export async function renderCreateListingPage(id = null) {
         <p id="form-message" role="status" aria-live="polite"></p>
 
         <div class="d-flex justify-content-end gap-2">
-          <a href="${isEditing ? `?listing=${encodeURIComponent(id)}` : "./"}" class="btn btn-outline-secondary">Cancel</a>
+          <a href="${cancelUrl}" class="btn btn-outline-secondary">Cancel</a>
           <button type="submit" class="btn btn-primary">${isEditing ? "Save changes" : "Create listing"}</button>
         </div>
       </form>

@@ -44,14 +44,14 @@ export async function renderMyListingsPage() {
       const image = document.createElement("img");
       const imageData = listing.media?.[0];
 
-      image.src = imageData?.url || "/placeholder.svg";
+      image.src = imageData?.url || "${import.meta.env.BASE_URL}placeholder.svg";
       image.alt = imageData?.alt || listing.title || "Auction listing";
       image.className = "listing-image rounded mb-3";
       image.loading = "lazy";
 
       image.onerror = () => {
         image.onerror = null;
-        image.src = "/placeholder.svg";
+        image.src = "${import.meta.env.BASE_URL}placeholder.svg";
       };
 
       const link = document.createElement("a");

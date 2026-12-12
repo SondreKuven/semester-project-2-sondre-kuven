@@ -6,7 +6,7 @@ export function renderHeader() {
       <nav class="navbar navbar-expand-lg py-3" aria-label="Main navigation">
         <div class="container">
           <a href="./" class="navbar-brand p-0">
-            <img src="/campusbid-logo.svg" alt="CampusBid" class="site-logo" />
+            <img src="${import.meta.env.BASE_URL}campusbid-logo.svg" alt="CampusBid" class="site-logo" />
           </a>
 
           <button

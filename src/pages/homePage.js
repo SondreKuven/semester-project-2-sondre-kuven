@@ -150,14 +150,14 @@ function createListingCard(listing) {
   const image = document.createElement("img");
   const imageData = listing.media?.[0];
 
-  image.src = imageData?.url || "/placeholder.svg";
+  image.src = imageData?.url || "${import.meta.env.BASE_URL}placeholder.svg";
   image.alt = imageData?.alt || listing.title || "Auction Listing";
   image.className = "card-img-top listing-image";
   image.loading = "lazy";
 
   image.onerror = () => {
     image.onerror = null;
-    image.src = "/placeholder.svg";
+    image.src = "${import.meta.env.BASE_URL}placeholder.svg";
   };
 
   const body = document.createElement("div");

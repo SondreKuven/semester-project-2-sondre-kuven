@@ -78,7 +78,7 @@ export async function renderListingPage(id) {
 
     const media = listing.media?.filter((image) => image.url) || [];
 
-    const images = media.length ? media : [{ url: "/placeholder.svg", alt: "No image available" }];
+    const images = media.length ? media : [{ url: "${import.meta.env.BASE_URL}placeholder.svg", alt: "No image available" }];
 
     function showImage(image) {
       mainImage.src = image.url;
@@ -87,7 +87,7 @@ export async function renderListingPage(id) {
 
     mainImage.onerror = () => {
       mainImage.onerror = null;
-      mainImage.src = "/placeholder.svg";
+      mainImage.src = "${import.meta.env.BASE_URL}placeholder.svg";
     };
 
     showImage(images[0]);
@@ -105,7 +105,7 @@ export async function renderListingPage(id) {
         thumbnail.className = "listing-thumbnail";
         thumbnail.onerror = () => {
           thumbnail.onerror = null;
-          thumbnail.src = "/placeholder.svg";
+          thumbnail.src = "${import.meta.env.BASE_URL}placeholder.svg";
         };
 
         button.append(thumbnail);

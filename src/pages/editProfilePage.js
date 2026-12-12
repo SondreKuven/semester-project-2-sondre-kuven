@@ -49,7 +49,7 @@ export async function renderEditProfilePage() {
         <p id="form-message" role="status" aria-live="polite"></p>
 
         <div class="d-flex justify-content-end gap-2">
-          <a href="/?page=profile" class="btn btn-outline-secondary">Cancel</a>
+          <a href="?page=profile" class="btn btn-outline-secondary">Cancel</a>
           <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
       </form>

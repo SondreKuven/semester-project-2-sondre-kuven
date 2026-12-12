@@ -33,8 +33,8 @@ export async function renderProfilePage() {
         </div>
 
         <div class="d-flex flex-column flex-sm-row gap-2 mb-4">
-          <a href="/?page=my-listings" class="btn btn-primary">View my listings</a>
-          <a href="/?page=edit-profile" class="btn btn-outline-primary">Edit profile</a>
+          <a href="?page=my-listings" class="btn btn-primary">View my listings</a>
+          <a href="?page=edit-profile" class="btn btn-outline-primary">Edit profile</a>
         </div>
 
         <section class="mb-4">

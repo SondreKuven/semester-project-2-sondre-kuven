@@ -57,8 +57,8 @@ export function renderAuthPage(mode) {
                 <p class="mt-3 text-center">
                         ${
                           isRegister
-                            ? 'Already have an account? <a href="/?page=login">Log in</a>'
-                            : 'New to Campusbid? <a href="/?page=register">Register</a>'
+                            ? 'Already have an account? <a href="?page=login">Log in</a>'
+                            : 'New to Campusbid? <a href="?page=register">Register</a>'
                         }
                 </p>
             </div>

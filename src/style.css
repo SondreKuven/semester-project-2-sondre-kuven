@@ -483,6 +483,10 @@ label[for="sort-select"] {
   font-size: 0.8rem;
 }
 
+.text-secondary {
+  color: #52615d;
+}
+
 @media (max-width: 575.98px) {
   .home-hero {
     padding-top: 3rem;

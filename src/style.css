@@ -484,7 +484,7 @@ label[for="sort-select"] {
 }
 
 .text-secondary {
-  color: #52615d;
+  color: #52615d !important;
 }
 
 @media (max-width: 575.98px) {

@@ -21,7 +21,7 @@ export async function renderCreateListingPage(id = null) {
 
     <main class="container py-5">
       <h1>${isEditing ? "Edit listing" : "Create a listing"}</h1>
-      <p class="text-secondary">${isEditing ? "Update the details of your auciton listing." : "Add the details of the item you want to auction."}</p>
+      <p class="text-secondary">${isEditing ? "Update the details of your auction listing." : "Add the details of the item you want to auction."}</p>
       <form id="create-listing-form" class="card p-4 mx-auto listing-form">
         <div class="mb-3">
           <label for="title" class="form-label">Title</label>
@@ -63,7 +63,7 @@ export async function renderCreateListingPage(id = null) {
         <p id="form-message" role="status" aria-live="polite"></p>
 
         <div class="d-flex justify-content-end gap-2">
-          <a href="/" class="btn btn-outline-secondary">Cancel</a>
+          <a href="${isEditing ? `/?listing=${encodeURIComponent(id)}` : "/"}" class="btn btn-outline-secondary">Cancel</a>
           <button type="submit" class="btn btn-primary">${isEditing ? "Save changes" : "Create listing"}</button>
         </div>
       </form>

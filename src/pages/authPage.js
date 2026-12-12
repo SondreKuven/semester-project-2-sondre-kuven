@@ -1,20 +1,15 @@
 import { registerUser, loginUser } from "../api/auth.js";
+import { renderHeader } from "../components/header.js";
 
 export function renderAuthPage(mode) {
   const app = document.querySelector("#app");
   const isRegister = mode === "register";
 
   app.innerHTML = `
-        <header>
-            <nav>
-                <a href="/">
-                <img src="/campusbid-logo.svg" alt="campusbid" class="site-logo" />
-                </a>
-            </nav>
-        </header>
+        ${renderHeader()}
 
         <main class="container py-5">
-            <div class="card mx-auto p4" style="max-width: 480px">
+            <div class="card mx-auto p-4 auth-card">
                 <h1 class="h3 mb-3">${isRegister ? "Create an account" : "Welcome back"}</h1>
                 <p class="text-secondary">${isRegister ? "Join the student marketplace." : "Log in to continue bidding."}</p>
 
@@ -47,7 +42,7 @@ export function renderAuthPage(mode) {
                     ? `
                     <div class="mb-3">
                         <label for="confirm-password" class="form-label">Confirm password</label>
-                        <input type="text" id="confirm-password" name="confirmPassword" class="form-control" autocomplete="new-password" required />
+                        <input type="password" id="confirm-password" name="confirmPassword" class="form-control" autocomplete="new-password" required />
                     </div>
                 `
                     : ""
@@ -63,7 +58,7 @@ export function renderAuthPage(mode) {
                         ${
                           isRegister
                             ? 'Already have an account? <a href="/?page=login">Log in</a>'
-                            : 'New to Campusbid? <a href="/?åage=register">Register</a>'
+                            : 'New to Campusbid? <a href="/?page=register">Register</a>'
                         }
                 </p>
             </div>
@@ -87,7 +82,7 @@ export function renderAuthPage(mode) {
 
     message.textContent = "";
 
-    if (!email.endsWith("stud.noroff.no")) {
+    if (!email.endsWith("@stud.noroff.no")) {
       message.textContent = "Please use a @stud.noroff.no email.";
       return;
     }

@@ -21,15 +21,20 @@ export async function renderProfilePage() {
 
       <p id="profile-status" role="status">Loading profile...</p>
 
-      <div id="profile-content">
+      <div id="profile-content" hidden>
         <img id="profile-banner" class="w-100 rounded object-fit-cover mb-4" style="height:200px;" alt="" hidden />
 
-        <div class="d-flex-align-items-center gap-4 mb-4">
+        <div class="d-flex align-items-center gap-4 mb-4">
           <img src="/placeholder.svg" alt="Profile avatar" id="profile-avatar" class="rounded-circle object-fit-cover" width="100" height="100" />
           <div>
             <h2 id="profile-name" class="h3"></h2>
             <p id="profile-email" class="text-secondary mb-0"></p>
           </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mb-4">
+          <a href="/?page=my-listings" class="btn btn-primary">View my listings</a>
+          <a href="/?page=edit-profile" class="btn btn-outline-primary">Edit profile</a>
         </div>
 
         <section class="mb-4">
@@ -38,18 +43,18 @@ export async function renderProfilePage() {
         </section>
 
         <section class="mb-4">
-          <h2 class="h5"></h2>
+          <h2 class="h5">My auction acitvity</h2>
           <div class="row g-3">
-            <div class="col-md-4">
+            <div class="col-md-6">
               <div class="card p-3">
-                <h3 class="h6"></h3>
+                <h3 class="h6">Available credits</h3>
                 <p id="profile-credits" class="fs-3 fw-bold mb-0"></p>
               </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-6">
               <div class="card p-3">
-                <h3 class="h6"></h3>
+                <h3 class="h6">Created listings</h3>
                 <p id="profile-listings" class="fs-3 fw-bold mb-0"></p>
               </div>
             </div>
@@ -62,9 +67,6 @@ export async function renderProfilePage() {
           <p id="my-bids-status">Loading bids...</p>
           <div id="my-bids-list" class="row g-3"></div>
         </section>
-
-        <a href="/?page=my-listings" class="btn btn-primary">View my listings</a>
-        <a href="/?page=edit-profile" class="btn btn-outline-primary">Edit profile</a>
       </div>
     </main>
   `;
@@ -147,11 +149,24 @@ export async function renderProfilePage() {
       column.className = "col-12 col-md-6 col-lg-4";
 
       const card = document.createElement("div");
-      card.classname = "card p-3 h-100";
+      card.className = "card p-3 h-100";
 
       const title = document.createElement("h3");
       title.className = "h5";
       title.textContent = listing.title || "Untitled listing";
+
+      const image = document.createElement("img");
+      const imageData = listing.media?.[0];
+
+      image.src = imageData?.url || "/placeholder.svg";
+      image.alt = imageData?.alt || listing.title || "Auction listing";
+      image.className = "listing-image rounded mb-3";
+      image.loading = "lazy";
+
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = "/placeholder.svg";
+      };
 
       const amount = document.createElement("p");
       amount.textContent = `Your highest bid: ${bid.amount} credits`;
@@ -162,10 +177,10 @@ export async function renderProfilePage() {
 
       const link = document.createElement("a");
       link.href = `/?listing=${encodeURIComponent(listing.id)}`;
-      link.className = "btn btn-outline.primary";
+      link.className = "btn btn-outline-primary";
       link.textContent = "View auction";
 
-      card.append(title, amount, auctionStatus, link);
+      card.append(image, title, amount, auctionStatus, link);
       column.append(card);
       bidsList.append(column);
     });

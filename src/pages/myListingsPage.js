@@ -41,12 +41,25 @@ export async function renderMyListingsPage() {
       title.className = "h5";
       title.textContent = listing.title;
 
+      const image = document.createElement("img");
+      const imageData = listing.media?.[0];
+
+      image.src = imageData?.url || "/placeholder.svg";
+      image.alt = imageData?.alt || listing.title || "Auction listing";
+      image.className = "listing-image rounded mb-3";
+      image.loading = "lazy";
+
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = "/placeholder.svg";
+      };
+
       const link = document.createElement("a");
       link.href = `/?listing=${encodeURIComponent(listing.id)}`;
       link.className = "btn btn-primary";
       link.textContent = "View listing";
 
-      card.append(title, link);
+      card.append(image, title, link);
       column.append(card);
       container.append(column);
     });

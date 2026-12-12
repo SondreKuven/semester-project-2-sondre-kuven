@@ -8,9 +8,11 @@ export async function renderHomePage() {
     ${renderHeader()}
 
     <main>
-      <section class="container py-5">
-        <h1>Find something worth bidding on.</h1>
-        <p class="text-secondary">Discover unique items from other students.</p>
+      <section class="container home-hero">
+        <p class="hero-eyebrow">The student marketplace</p>
+        <h1 class="hero-title">Good finds deserve a second life.</h1>
+        <p class="hero-description">Discover unique items from other students.</p>
+        <a href="#listing-heading" class="btn btn-primary btn-lg">Explore auction</a>
       </section>
 
       <section class="container pb-5" aria-labelledby="listing-heading">
@@ -149,8 +151,8 @@ function createListingCard(listing) {
   const imageData = listing.media?.[0];
 
   image.src = imageData?.url || "/placeholder.svg";
-  image.alt = imageData?.alt || listing.title || "Auction Lising";
-  image.className = "card-img-top lising-image";
+  image.alt = imageData?.alt || listing.title || "Auction Listing";
+  image.className = "card-img-top listing-image";
   image.loading = "lazy";
 
   image.onerror = () => {
@@ -163,7 +165,7 @@ function createListingCard(listing) {
 
   const title = document.createElement("h3");
   title.className = "card-title h5";
-  title.textContent = listing.title || "Untitled lising";
+  title.textContent = listing.title || "Untitled listing";
 
   const deadline = document.createElement("p");
   deadline.className = "text-secondary small";

@@ -25,7 +25,13 @@ export async function renderProfilePage() {
         <img id="profile-banner" class="w-100 rounded object-fit-cover mb-4" style="height:200px;" alt="" hidden />
 
         <div class="d-flex align-items-center gap-4 mb-4">
-          <img src="${import.meta.env.BASE_URL}placeholder.svg" alt="Profile avatar" id="profile-avatar" class="rounded-circle object-fit-cover" width="100" height="100" />
+          <img
+            src="${import.meta.env.BASE_URL}placeholder.svg"
+            alt="Profile avatar"
+            id="profile-avatar"
+            class="rounded-circle object-fit-cover"
+            width="100"
+            height="100" />
           <div>
             <h2 id="profile-name" class="h3"></h2>
             <p id="profile-email" class="text-secondary mb-0"></p>
@@ -83,12 +89,12 @@ export async function renderProfilePage() {
     document.querySelector("#profile-listings").textContent = profile._count?.listings ?? 0;
 
     const avatar = document.querySelector("#profile-avatar");
-    avatar.src = profile.avatar?.url || "${import.meta.env.BASE_URL}placeholder.svg";
+    avatar.src = profile.avatar?.url || `${import.meta.env.BASE_URL}placeholder.svg`;
     avatar.alt = profile.avatar?.alt || `Avatar of ${profile.name}`;
 
     avatar.onerror = () => {
       avatar.onerror = null;
-      avatar.src = "${import.meta.env.BASE_URL}placeholder.svg";
+      avatar.src = `${import.meta.env.BASE_URL}placeholder.svg`;
     };
 
     const banner = document.querySelector("#profile-banner");
@@ -158,14 +164,14 @@ export async function renderProfilePage() {
       const image = document.createElement("img");
       const imageData = listing.media?.[0];
 
-      image.src = imageData?.url || "${import.meta.env.BASE_URL}placeholder.svg";
+      image.src = imageData?.url || `${import.meta.env.BASE_URL}placeholder.svg`;
       image.alt = imageData?.alt || listing.title || "Auction listing";
       image.className = "listing-image rounded mb-3";
       image.loading = "lazy";
 
       image.onerror = () => {
         image.onerror = null;
-        image.src = "${import.meta.env.BASE_URL}placeholder.svg";
+        image.src = `${import.meta.env.BASE_URL}placeholder.svg`;
       };
 
       const amount = document.createElement("p");

@@ -18,15 +18,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
-    enviroment:
+    environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout respository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.jobs
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22

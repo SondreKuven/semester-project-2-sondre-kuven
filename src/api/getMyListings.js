@@ -9,7 +9,7 @@ export async function getMyListings() {
         throw new Error("You must be logged in.");
     }
 
-    const url = `${API_BASE_URL}/auction/profiles/${encodeURIComponent(user.name)}/listings?sort=created&sortOder=desc`;
+    const url = `${API_BASE_URL}/auction/profiles/${encodeURIComponent(user.name)}/listings?sort=created&sortOrder=desc`;
 
     const response = await fetch(url, {
         headers: getAuthHeaders(),

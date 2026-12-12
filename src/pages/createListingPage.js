@@ -63,7 +63,7 @@ export async function renderCreateListingPage(id = null) {
         <p id="form-message" role="status" aria-live="polite"></p>
 
         <div class="d-flex justify-content-end gap-2">
-          <a href="${isEditing ? `/?listing=${encodeURIComponent(id)}` : "/"}" class="btn btn-outline-secondary">Cancel</a>
+          <a href="${isEditing ? `?listing=${encodeURIComponent(id)}` : "./"}" class="btn btn-outline-secondary">Cancel</a>
           <button type="submit" class="btn btn-primary">${isEditing ? "Save changes" : "Create listing"}</button>
         </div>
       </form>

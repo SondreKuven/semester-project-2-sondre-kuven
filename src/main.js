@@ -17,7 +17,7 @@ const listingId = params.get("listing");
 document.addEventListener("click", (event) => {
   if (event.target.closest("#logout-btn")) {
     sessionStorage.removeItem("campusbid_user");
-    window.location.href = "/";
+    window.location.href = "./";
   }
 });
 

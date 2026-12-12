@@ -55,7 +55,7 @@ export async function renderMyListingsPage() {
       };
 
       const link = document.createElement("a");
-      link.href = `/?listing=${encodeURIComponent(listing.id)}`;
+      link.href = `?listing=${encodeURIComponent(listing.id)}`;
       link.className = "btn btn-primary";
       link.textContent = "View listing";
 

@@ -103,7 +103,7 @@ export function renderAuthPage(mode) {
         }
 
         await registerUser({ name, email, password });
-        window.location.href = "/?page=login&registered=1";
+        window.location.href = "?page=login&registered=1";
       } else {
         const user = await loginUser({ email, password });
 
@@ -116,7 +116,7 @@ export function renderAuthPage(mode) {
           })
         );
 
-        window.location.href = "/";
+        window.location.href = "./";
       }
     } catch (error) {
       message.setAttribute("role", "alert");

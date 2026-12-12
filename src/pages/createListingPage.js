@@ -10,7 +10,7 @@ export async function renderCreateListingPage(id = null) {
   const user = getUser();
 
   if (!user?.accessToken) {
-    window.location.href = "/?page=login";
+    window.location.href = "?page=login";
     return;
   }
 
@@ -177,7 +177,7 @@ export async function renderCreateListingPage(id = null) {
 
       const listingId = isEditing ? id : savedListing.id;
 
-      window.location.href = `/?listing=${encodeURIComponent(listingId)}`;
+      window.location.href = `?listing=${encodeURIComponent(listingId)}`;
     } catch (error) {
       console.error(error);
       message.setAttribute("role", "alert");

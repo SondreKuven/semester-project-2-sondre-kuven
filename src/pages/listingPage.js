@@ -143,7 +143,7 @@ export async function renderListingPage(id) {
     if (user?.name === listing.seller?.name) {
       const editLink = document.createElement("a");
 
-      editLink.href = `/?page=edit&listing=${encodeURIComponent(id)}`;
+      editLink.href = `?page=edit&listing=${encodeURIComponent(id)}`;
       editLink.className = "btn btn-primary";
       editLink.textContent = "Edit listing";
 
@@ -161,7 +161,7 @@ export async function renderListingPage(id) {
 
         try {
           await deleteListing(id);
-          window.location.href = "/?page=my-listings";
+          window.location.href = "?page=my-listings";
         } catch (error) {
           console.error(error);
           alert(error.message);
@@ -175,7 +175,7 @@ export async function renderListingPage(id) {
     } else if (!user?.accessToken) {
       const loginLink = document.createElement("a");
 
-      loginLink.href = "/?page=login";
+      loginLink.href = "?page=login";
       loginLink.textContent = "Log in to place a bid";
       loginLink.className = "btn btn-primary";
 

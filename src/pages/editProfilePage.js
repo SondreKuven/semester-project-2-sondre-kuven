@@ -108,7 +108,7 @@ export async function renderEditProfilePage() {
 
     try {
       await updateProfile(user.name, profileData);
-      window.location.href = "/?page=profile";
+      window.location.href = "?page=profile";
     } catch (error) {
       console.error(error);
       message.setAttribute("role", "alert");

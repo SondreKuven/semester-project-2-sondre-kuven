@@ -7,7 +7,7 @@ export async function renderProfilePage() {
   const user = getUser();
 
   if (!user?.accessToken) {
-    window.location.href = "/?page=login";
+    window.location.href = "?page=login";
     return;
   }
 
@@ -182,7 +182,7 @@ export async function renderProfilePage() {
       auctionStatus.textContent = new Date(listing.endsAt) > new Date() ? "Active auction" : "Auction ended";
 
       const link = document.createElement("a");
-      link.href = `/?listing=${encodeURIComponent(listing.id)}`;
+      link.href = `?listing=${encodeURIComponent(listing.id)}`;
       link.className = "btn btn-outline-primary";
       link.textContent = "View auction";
 
